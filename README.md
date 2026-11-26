@@ -2,7 +2,7 @@
 
 # Hi, I'm Johann.
 
-🌐 [Website](https://johannschopplich.com) · 🔗 [Linktree](https://byjohann.link)
+🌐 [Website](https://johann.schopplich.com) · 🔗 [Linktree](https://byjohann.link)
 
 I'm a self-taught developer who went from pharmacy to code. I learn best by building things, so that's what you'll find here.
 
