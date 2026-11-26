@@ -50,7 +50,7 @@ const lines: [string, string][] = [
   ['', av0],
   [`🐙 ${ansis.yellow('GitHub')}    ${link('https://github.com/johannschopplich', 'github.com/johannschopplich')}`, av1],
   [`💼 ${ansis.yellow('LinkedIn')}  ${link('https://www.linkedin.com/in/johann-schopplich/', 'in/johann-schopplich')}`, av2],
-  [`🌐 ${ansis.yellow('Web')}       ${link('https://johannschopplich.com', 'johannschopplich.com')}`, av3],
+  [`🌐 ${ansis.yellow('Web')}       ${link('https://johann.schopplich.com', 'johann.schopplich.com')}`, av3],
   ['', av4],
 ]
 
