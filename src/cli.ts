@@ -48,9 +48,18 @@ const lines: [string, string][] = [
   [`Hi, I'm ${ansis.bold('Johann')}.`, ''],
   ['Developer with an eye for design.', ''],
   ['', av0],
-  [`🐙 ${ansis.yellow('GitHub')}    ${link('https://github.com/johannschopplich', 'github.com/johannschopplich')}`, av1],
-  [`💼 ${ansis.yellow('LinkedIn')}  ${link('https://www.linkedin.com/in/johann-schopplich/', 'in/johann-schopplich')}`, av2],
-  [`🌐 ${ansis.yellow('Web')}       ${link('https://johann.schopplich.com', 'johann.schopplich.com')}`, av3],
+  [
+    `🐙 ${ansis.yellow('GitHub')}    ${link('https://github.com/johannschopplich', 'github.com/johannschopplich')}`,
+    av1,
+  ],
+  [
+    `💼 ${ansis.yellow('LinkedIn')}  ${link('https://www.linkedin.com/in/johann-schopplich/', 'in/johann-schopplich')}`,
+    av2,
+  ],
+  [
+    `🌐 ${ansis.yellow('Web')}       ${link('https://johann.schopplich.com', 'johann.schopplich.com')}`,
+    av3,
+  ],
   ['', av4],
 ]
 
@@ -79,9 +88,7 @@ function padEnd(str: string, width: number): string {
 
 // Calculates the visual width of a string, ignoring ANSI escape codes.
 function visualWidth(str: string): number {
-  const sanitizedStr = str
-    .replace(ANSI_COLOR_REGEX, '')
-    .replace(OSC8_HYPERLINK_REGEX, '')
+  const sanitizedStr = str.replace(ANSI_COLOR_REGEX, '').replace(OSC8_HYPERLINK_REGEX, '')
   return sanitizedStr.length
 }
 
@@ -102,12 +109,9 @@ function renderAvatar(): AvatarLines {
 
 // Renders a single cell using half-blocks.
 function renderCell(top?: string, bottom?: string): string {
-  if (!top && !bottom)
-    return ' '
-  if (!top && bottom)
-    return ansis.hex(bottom)('▄')
-  if (top && !bottom)
-    return ansis.hex(top)('▀')
+  if (!top && !bottom) return ' '
+  if (!top && bottom) return ansis.hex(bottom)('▄')
+  if (top && !bottom) return ansis.hex(top)('▀')
   // Both colors present: use ▄ with bg=top, fg=bottom.
   return ansis.bgHex(top!).hex(bottom!)('▄')
 }
